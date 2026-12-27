@@ -32,8 +32,17 @@ window.InclusionKit = window.InclusionKit || {};
         this.bindTypographyControls();
         this.bindHapticControls();
         this.bindKeyboardShortcuts();
+        this.bindModalFocusTraps();
         this.bindResetButton();
         this.updateActiveBadgeCounter();
+
+        // Wire hero/banner action buttons without inline onclick handlers
+        document.getElementById('btn-hero-open-settings')?.addEventListener('click', () => {
+          window.InclusionKit?.Workspace?.switchView('settings');
+        });
+        document.getElementById('btn-guest-signin')?.addEventListener('click', () => {
+          document.getElementById('btn-open-account')?.click();
+        });
 
         // Subscribe to any state change to update the active badge counter & log analytics
         let syncTimer = null;
@@ -50,7 +59,7 @@ window.InclusionKit = window.InclusionKit || {};
           }
         });
 
-        console.log('%c InclusionKit %c Accessibility Management System Ready ', 
+        console.log('%c AccessiMart %c Inclusive Adaptive Tech Store Ready ', 
           'background: #0284c7; color: #fff; font-weight: bold; border-radius: 4px; padding: 2px 6px;',
           'background: #0f172a; color: #38bdf8; font-weight: bold; border-radius: 4px; padding: 2px 6px;'
         );
@@ -124,7 +133,7 @@ window.InclusionKit = window.InclusionKit || {};
       const tabs = document.querySelectorAll('[data-dock-tab]');
       const sections = document.querySelectorAll('[data-dock-section]');
 
-      tabs.forEach(tab => {
+      tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => {
           const targetSection = tab.getAttribute('data-dock-tab');
 
@@ -134,12 +143,22 @@ window.InclusionKit = window.InclusionKit || {};
             t.classList.toggle('border-sky-600', isMatch);
             t.classList.toggle('text-sky-600', isMatch);
             t.classList.toggle('border-transparent', !isMatch);
-            t.classList.toggle('text-slate-500', !isMatch);
+            t.classList.toggle('text-slate-600', !isMatch);
           });
 
           sections.forEach(sec => {
             sec.classList.toggle('hidden', sec.getAttribute('data-dock-section') !== targetSection);
           });
+        });
+
+        // WCAG WAI-ARIA Tablist Arrow-Key Navigation
+        tab.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          next.click();
+          next.focus();
         });
       });
     }
@@ -367,6 +386,63 @@ window.InclusionKit = window.InclusionKit || {};
             .catch(err => console.warn('[PWA] Service Worker registration failed:', err));
         });
       }
+    }
+
+    /**
+     * WCAG 2.1.2 & 2.4.3: Focus Trap & Trigger Focus Return for Modals/Drawers
+     */
+    bindModalFocusTraps() {
+      const modalIds = ['account-modal', 'product-detail-modal', 'cart-drawer', 'checkout-modal', 'help-modal'];
+      const lastTriggerMap = new Map();
+
+      modalIds.forEach(id => {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+
+        // Track visibility transitions to move focus in and restore focus on close
+        const observer = new MutationObserver(() => {
+          const isHidden = modal.classList.contains('hidden');
+          if (!isHidden) {
+            if (!lastTriggerMap.has(id) && document.activeElement && document.activeElement !== document.body) {
+              lastTriggerMap.set(id, document.activeElement);
+            }
+            const firstFocusable = modal.querySelector('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]');
+            if (firstFocusable) setTimeout(() => firstFocusable.focus(), 10);
+          } else {
+            const trigger = lastTriggerMap.get(id);
+            lastTriggerMap.delete(id);
+            if (trigger && typeof trigger.focus === 'function' && document.contains(trigger)) {
+              trigger.focus();
+            }
+          }
+        });
+        observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+        // Close modal/drawer when clicking on its dark backdrop overlay
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+          }
+        });
+
+        // Trap Tab/Shift+Tab inside the open modal
+        modal.addEventListener('keydown', (e) => {
+          if (e.key !== 'Tab' || modal.classList.contains('hidden')) return;
+          const focusables = Array.from(
+            modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')
+          ).filter(el => el.offsetParent !== null);
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
+      });
     }
 
     /**

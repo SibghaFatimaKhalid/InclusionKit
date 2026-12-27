@@ -121,8 +121,8 @@
       
       <!-- Brand & Cloud Status -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white font-black text-xl shadow-md shadow-sky-500/20">
-          IK
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white font-black text-lg tracking-tight shadow-md shadow-sky-500/20" aria-hidden="true">
+          AM
         </div>
         <div>
           <div class="flex items-center gap-2">
@@ -172,7 +172,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          <span id="cart-counter-badge" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 text-[10px] font-black bg-sky-600 text-white rounded-full min-w-[18px] text-center">0</span>
+          <span id="cart-counter-badge" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 text-[10px] font-black bg-sky-600 text-white rounded-full min-w-[18px] text-center tabular-nums">0</span>
         </button>
       </div>
 
@@ -210,7 +210,9 @@
          role="status"
          aria-live="polite">
       <div class="flex items-center gap-2.5">
-        <span class="text-base">📖</span>
+        <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
         <div>
           <span class="font-extrabold text-sky-400 uppercase tracking-wider text-[10px] block">Hover-to-Read Active</span>
           <span class="text-[11px] text-slate-300">Point cursor at any text or button</span>
@@ -238,14 +240,14 @@
           <p class="text-slate-300 text-sm">Assistive &amp; ergonomic hardware built for everyone — with color + shape labels, voice control, and click feedback.</p>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" onclick="window.InclusionKit?.Workspace?.switchView('settings')" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl border border-white/20 transition-colors">Accessibility Settings</button>
+          <button type="button" id="btn-hero-open-settings" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl border border-white/20 transition-colors">Accessibility Settings</button>
         </div>
       </div>
 
       <!-- Guest View-Only Notice -->
       <div id="store-guest-banner" class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-900">
         <span><strong>Guest Mode:</strong> You can browse products. Please sign in to add items to cart and place orders.</span>
-        <button type="button" onclick="document.getElementById('btn-open-account')?.click()" class="px-3 py-1.5 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800">Sign In to Buy</button>
+        <button type="button" id="btn-guest-signin" class="px-3 py-1.5 bg-slate-900 text-white font-bold rounded-lg hover:bg-slate-800">Sign In to Buy</button>
       </div>
 
       <!-- Search & Dynamic Category Filter Bar -->
@@ -320,13 +322,13 @@
         <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm surface-card space-y-3">
           <h3 class="font-black text-slate-900 text-base">Report Store Accessibility Issue</h3>
           <form id="issue-report-form" class="space-y-2.5">
-            <input type="text" id="report-section-input" required placeholder="Page / Section (e.g., Checkout)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <select id="report-severity-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <input type="text" id="report-section-input" aria-label="Page or section" required placeholder="Page / Section (e.g., Checkout)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <select id="report-severity-select" aria-label="Issue severity" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
               <option value="low">Low</option>
               <option value="medium" selected>Medium</option>
               <option value="high">High (Blocker)</option>
             </select>
-            <textarea id="report-desc-input" rows="2" required placeholder="Describe the issue..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
+            <textarea id="report-desc-input" aria-label="Issue description" rows="2" required placeholder="Describe the issue..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"></textarea>
             <button type="submit" class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl">Submit Feedback</button>
           </form>
         </div>
@@ -345,12 +347,12 @@
         </div>
 
         <form id="admin-add-product-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          <input type="text" id="adm-prod-name" required placeholder="Product Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <input type="text" id="adm-prod-cat" required placeholder="Category (e.g., Audio)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <input type="number" id="adm-prod-price" required min="1" step="0.01" placeholder="Price ($)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input type="text" id="adm-prod-name" aria-label="Product name" required placeholder="Product Name" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input type="text" id="adm-prod-cat" aria-label="Product category" required placeholder="Category (e.g., Audio)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input type="number" id="adm-prod-price" aria-label="Product price in dollars" required min="1" step="0.01" placeholder="Price ($)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
           <input type="file" id="adm-prod-img" accept="image/*" aria-label="Upload Product Image" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100" />
           <button type="submit" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-black rounded-xl">Add Product</button>
-          <input type="text" id="adm-prod-desc" required placeholder="Short accessible product description..." class="sm:col-span-2 lg:col-span-5 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <input type="text" id="adm-prod-desc" aria-label="Product description" required placeholder="Short accessible product description..." class="sm:col-span-2 lg:col-span-5 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
         </form>
 
         <div id="admin-products-list" class="pt-3 border-t border-slate-100 space-y-2"></div>
@@ -382,8 +384,8 @@
           <span class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800">Voice Engine</span>
         </div>
         <form id="voice-macro-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <input type="text" id="macro-phrase-input" required placeholder="Spoken phrase (e.g., show audio)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <select id="macro-action-select" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+          <input type="text" id="macro-phrase-input" aria-label="Spoken voice phrase" required placeholder="Spoken phrase (e.g., show audio)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <select id="macro-action-select" aria-label="Voice command action" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
             <option value="nav_store">Open Store</option>
             <option value="open_cart">Open Cart</option>
             <option value="close_cart">Close Cart</option>
@@ -424,7 +426,7 @@
             class="fixed bottom-6 right-6 z-50 p-4 bg-sky-600 hover:bg-sky-700 text-white rounded-full shadow-2xl shadow-sky-600/50 flex items-center justify-center transition-all hover:scale-105 active:scale-95 focus-visible:ring-4 focus-visible:ring-sky-400 group"
             aria-expanded="false" 
             aria-controls="accessibility-dock"
-            aria-label="Toggle Accessibility Accessibility Menu (Alt + A)">
+            aria-label="Toggle Accessibility Menu (Alt + A)">
       
       <!-- Accessibility Icon -->
       <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -434,7 +436,7 @@
       
       <!-- Active Settings Badge Counter -->
       <span id="dock-active-count" 
-            class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-slate-900 text-white font-black text-xs items-center justify-center border-2 border-white shadow-md">
+            class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-slate-900 text-white font-black text-xs items-center justify-center border-2 border-white shadow-md tabular-nums">
         0
       </span>
       
@@ -451,8 +453,11 @@
       <!-- Dock Header -->
       <div class="p-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white font-bold text-sm">
-            ⚙
+          <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
           </div>
           <div>
             <h3 class="font-extrabold text-sm tracking-tight text-white">Accessibility Menu</h3>
@@ -467,7 +472,7 @@
           </button>
           <button type="button" 
                   id="btn-close-dock" 
-                  class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-400"
+                  class="p-1.5 text-slate-300 hover:text-white rounded-lg hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-sky-400"
                   aria-label="Close Accessibility Engine Panel">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
@@ -475,14 +480,14 @@
       </div>
 
       <!-- Dock Segmented Tabs -->
-      <div class="flex border-b border-slate-200 bg-slate-50 text-xs font-bold" role="tablist">
-        <button type="button" data-dock-tab="vision" role="tab" aria-selected="true" class="flex-1 py-2.5 text-center border-b-2 border-sky-600 text-sky-600 transition-colors">
+      <div class="flex border-b border-slate-200 bg-slate-50 text-xs font-bold" role="tablist" aria-label="Accessibility categories">
+        <button type="button" id="dock-tab-vision" data-dock-tab="vision" role="tab" aria-selected="true" aria-controls="dock-panel-vision" class="flex-1 py-2.5 text-center border-b-2 border-sky-600 text-sky-600 transition-colors">
           <svg class="w-3.5 h-3.5 inline mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>Vision
         </button>
-        <button type="button" data-dock-tab="typography" role="tab" aria-selected="false" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">
+        <button type="button" id="dock-tab-typography" data-dock-tab="typography" role="tab" aria-selected="false" aria-controls="dock-panel-typography" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition-colors">
           <svg class="w-3.5 h-3.5 inline mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M12 6v12"/></svg>Type
         </button>
-        <button type="button" data-dock-tab="haptics" role="tab" aria-selected="false" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">
+        <button type="button" id="dock-tab-haptics" data-dock-tab="haptics" role="tab" aria-selected="false" aria-controls="dock-panel-haptics" class="flex-1 py-2.5 text-center border-b-2 border-transparent text-slate-600 hover:text-slate-900 transition-colors">
           <svg class="w-3.5 h-3.5 inline mr-1 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>Haptic
         </button>
       </div>
@@ -491,7 +496,7 @@
       <div class="p-5 overflow-y-auto space-y-6 dock-scroll flex-1 text-slate-800">
         
         <!-- SECTION 1: VISION & COLOR -->
-        <div data-dock-section="vision" class="space-y-5">
+        <div id="dock-panel-vision" data-dock-section="vision" role="tabpanel" aria-labelledby="dock-tab-vision" class="space-y-5">
           
           <!-- Colorblindness Matrix Filter Selector -->
           <div>
@@ -542,7 +547,7 @@
         </div>
 
         <!-- SECTION 2: TYPOGRAPHY & READING -->
-        <div data-dock-section="typography" class="space-y-5 hidden">
+        <div id="dock-panel-typography" data-dock-section="typography" role="tabpanel" aria-labelledby="dock-tab-typography" class="space-y-5 hidden">
           
           <!-- Font Family Switcher -->
           <div>
@@ -637,7 +642,7 @@
         </div>
 
         <!-- SECTION 3: VISUAL HAPTICS & FOCUS -->
-        <div data-dock-section="haptics" class="space-y-5 hidden">
+        <div id="dock-panel-haptics" data-dock-section="haptics" role="tabpanel" aria-labelledby="dock-tab-haptics" class="space-y-5 hidden">
           
           <!-- Touch Effects Switches -->
           <div class="space-y-3">
@@ -733,7 +738,7 @@
        ====================================================================== -->
   <div id="account-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto space-y-5">
-      <button type="button" id="btn-close-account" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-800 rounded-lg" aria-label="Close Account Dialog">&#10005;</button>
+      <button type="button" id="btn-close-account" class="absolute top-4 right-4 p-2 text-slate-600 hover:text-slate-900 rounded-lg" aria-label="Close Account Dialog">&#10005;</button>
       <h3 id="account-modal-title" class="text-xl font-black text-slate-900">Account &amp; Cloud Sync</h3>
 
       <div id="auth-signed-in-box" class="hidden p-4 bg-sky-50 border border-sky-200 rounded-xl flex items-center justify-between">
@@ -745,23 +750,23 @@
       </div>
 
       <form id="auth-form" class="space-y-3">
-        <input type="text" id="auth-name" placeholder="Display Name (for Sign Up)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-        <input type="email" id="auth-email" required placeholder="Email address" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-        <input type="password" id="auth-password" required placeholder="Password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        <input type="text" id="auth-name" aria-label="Display name for sign up" placeholder="Display Name (for Sign Up)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        <input type="email" id="auth-email" aria-label="Email address" required placeholder="Email address" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        <input type="password" id="auth-password" aria-label="Password" required placeholder="Password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
         <div class="flex gap-2">
           <button type="submit" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl">Sign In</button>
           <button type="button" id="btn-auth-signup" class="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl">Create Account</button>
         </div>
       </form>
 
-      <div class="pt-4 border-t border-slate-200 space-y-2">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Supabase Cloud Connection</h4>
-        <form id="cloud-config-form" class="space-y-2">
-          <input type="url" id="cfg-supabase-url" placeholder="https://your-project.supabase.co" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
-          <input type="text" id="cfg-supabase-key" placeholder="Supabase Anon Key" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+      <details class="pt-4 border-t border-slate-200 group">
+        <summary class="text-xs font-bold uppercase tracking-wider text-slate-600 cursor-pointer select-none hover:text-slate-900">Advanced: Supabase Cloud Connection</summary>
+        <form id="cloud-config-form" class="space-y-2 mt-3">
+          <input type="url" id="cfg-supabase-url" aria-label="Supabase project URL" placeholder="https://your-project.supabase.co" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+          <input type="text" id="cfg-supabase-key" aria-label="Supabase anon or publishable key" placeholder="Supabase Anon Key" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
           <button type="submit" class="w-full py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg">Connect Cloud Database</button>
         </form>
-      </div>
+      </details>
     </div>
   </div>
 
@@ -770,7 +775,7 @@
        ====================================================================== -->
   <div id="product-detail-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pm-title">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-      <button type="button" id="btn-close-product-modal" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-800 rounded-lg" aria-label="Close Product Details">&#10005;</button>
+      <button type="button" id="btn-close-product-modal" class="absolute top-4 right-4 p-2 text-slate-600 hover:text-slate-900 rounded-lg" aria-label="Close Product Details">&#10005;</button>
       <div id="pm-image-frame" class="aspect-square rounded-xl overflow-hidden bg-slate-100 border-2 border-slate-200 transition-colors">
         <img id="pm-image" src="" alt="" class="w-full h-full object-cover" />
       </div>
@@ -792,9 +797,9 @@
 
         <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <div class="flex items-center gap-2">
-            <button type="button" id="pm-qty-dec" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-black text-sm" aria-label="Decrease quantity">-</button>
-            <span id="pm-qty-val" class="w-6 text-center text-sm font-black">1</span>
-            <button type="button" id="pm-qty-inc" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-black text-sm" aria-label="Increase quantity">+</button>
+            <button type="button" id="pm-qty-dec" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-black text-base" aria-label="Decrease quantity">-</button>
+            <span id="pm-qty-val" class="w-6 text-center text-sm font-black tabular-nums">1</span>
+            <button type="button" id="pm-qty-inc" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 font-black text-base" aria-label="Increase quantity">+</button>
           </div>
           <button type="button" id="pm-add-to-cart" class="flex-1 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs font-black rounded-xl shadow">Add to Cart</button>
         </div>
@@ -809,13 +814,13 @@
     <div class="bg-white w-full max-w-md h-full p-6 shadow-2xl flex flex-col justify-between">
       <div class="flex items-center justify-between pb-4 border-b border-slate-200">
         <h3 id="cart-drawer-title" class="text-lg font-black text-slate-900">Your Shopping Cart</h3>
-        <button type="button" id="btn-close-cart" class="p-2 text-slate-400 hover:text-slate-800 rounded-lg" aria-label="Close Cart">&#10005;</button>
+        <button type="button" id="btn-close-cart" class="p-2 text-slate-600 hover:text-slate-900 rounded-lg" aria-label="Close Cart">&#10005;</button>
       </div>
       <div id="cart-items-list" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
       <div class="pt-4 border-t border-slate-200 space-y-3">
         <div class="flex items-center justify-between text-sm font-black text-slate-900">
           <span>Subtotal</span>
-          <span id="cart-subtotal">$0.00</span>
+          <span id="cart-subtotal" class="tabular-nums">$0.00</span>
         </div>
         <button type="button" id="btn-proceed-checkout" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white text-xs font-black rounded-xl shadow">Proceed to Accessible Checkout</button>
       </div>
@@ -827,26 +832,26 @@
        ====================================================================== -->
   <div id="checkout-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 relative space-y-4">
-      <button type="button" id="btn-close-checkout" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-800 rounded-lg" aria-label="Close Checkout">&#10005;</button>
+      <button type="button" id="btn-close-checkout" class="absolute top-4 right-4 p-2 text-slate-600 hover:text-slate-900 rounded-lg" aria-label="Close Checkout">&#10005;</button>
       <div>
         <h3 id="checkout-modal-title" class="text-xl font-black text-slate-900">Accessible Checkout</h3>
-        <p class="text-xs text-slate-500">Order Total: <strong id="checkout-total-label" class="text-sky-700">$0.00</strong></p>
+        <p class="text-xs text-slate-500">Order Total: <strong id="checkout-total-label" class="text-sky-700 tabular-nums">$0.00</strong></p>
       </div>
       <form id="accessible-checkout-form" class="space-y-3" novalidate>
         <div>
           <label for="checkout-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
           <input type="text" id="checkout-name" required placeholder="Alex Mercer" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" aria-describedby="co-name-err" />
-          <p id="co-name-err" class="hidden text-xs text-slate-700 font-bold mt-1" role="alert"></p>
+          <p id="co-name-err" class="hidden text-xs text-rose-700 font-bold mt-1" role="alert"></p>
         </div>
         <div>
           <label for="checkout-email" class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
           <input type="email" id="checkout-email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" aria-describedby="co-email-err" />
-          <p id="co-email-err" class="hidden text-xs text-slate-700 font-bold mt-1" role="alert"></p>
+          <p id="co-email-err" class="hidden text-xs text-rose-700 font-bold mt-1" role="alert"></p>
         </div>
         <div>
           <label for="checkout-address" class="block text-xs font-bold text-slate-700 mb-1">Shipping Address *</label>
           <textarea id="checkout-address" rows="2" required placeholder="Street, City, Postal Code" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" aria-describedby="co-addr-err"></textarea>
-          <p id="co-addr-err" class="hidden text-xs text-slate-700 font-bold mt-1" role="alert"></p>
+          <p id="co-addr-err" class="hidden text-xs text-rose-700 font-bold mt-1" role="alert"></p>
         </div>
         <button type="submit" class="w-full py-3 bg-sky-600 hover:bg-sky-700 text-white text-xs font-black rounded-xl shadow">Confirm &amp; Place Order</button>
       </form>
@@ -858,7 +863,7 @@
        ====================================================================== -->
   <div id="help-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 relative max-h-[88vh] overflow-y-auto space-y-5">
-      <button type="button" id="btn-close-help" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-800 rounded-lg" aria-label="Close Help">&#10005;</button>
+      <button type="button" id="btn-close-help" class="absolute top-4 right-4 p-2 text-slate-600 hover:text-slate-900 rounded-lg" aria-label="Close Help">&#10005;</button>
       <div>
         <h3 id="help-modal-title" class="text-xl font-black text-slate-900">Store Help &amp; Voice Guide</h3>
         <p class="text-xs text-slate-500 mt-0.5">Use simple keyboard keys or speak in plain English to control the store.</p>
@@ -870,7 +875,7 @@
           <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">V</kbd> &mdash; Turn Voice On / Off</div>
           <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">C</kbd> &mdash; Turn High Contrast On / Off</div>
           <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">F</kbd> &mdash; Change Text Size</div>
-          <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">Alt + A</kbd> &mdash; Open Accessibility Menu</div>
+          <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">Alt + A</kbd> / <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">?</kbd> &mdash; Open Accessibility Menu</div>
           <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">Alt + R</kbd> &mdash; Reset All Settings</div>
           <div><kbd class="px-1.5 py-0.5 bg-white border rounded font-mono font-bold">Esc</kbd> &mdash; Close Open Window</div>
         </div>

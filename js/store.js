@@ -135,12 +135,27 @@ window.InclusionKit = window.InclusionKit || {};
     }
 
     async loadProducts() {
+      const grid = document.getElementById('store-products-grid');
+      if (grid && !this.products.length) {
+        grid.innerHTML = Array.from({ length: 3 }).map(() => `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden animate-pulse" aria-hidden="true">
+            <div class="aspect-[4/3] bg-slate-200"></div>
+            <div class="p-5 space-y-3">
+              <div class="h-3 bg-slate-200 rounded w-1/3"></div>
+              <div class="h-5 bg-slate-200 rounded w-3/4"></div>
+              <div class="h-3 bg-slate-200 rounded w-full"></div>
+              <div class="h-9 bg-slate-200 rounded-xl w-full mt-2"></div>
+            </div>
+          </div>
+        `).join('');
+      }
       try {
         const dbProducts = DB ? await DB.getProducts() : [];
         this.products = dbProducts.length ? dbProducts : SEED_PRODUCTS;
       } catch (err) {
         console.warn('[Store] Failed to load DB products, using fallback:', err.message);
         this.products = SEED_PRODUCTS;
+        window.InclusionKit?.Workspace?.showToast('Showing offline starter catalog.', true);
       }
       this.renderCategories();
       this.renderProducts();
@@ -232,15 +247,15 @@ window.InclusionKit = window.InclusionKit || {};
         return `
         <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col surface-card hover:shadow-md transition-shadow">
           <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-            <img src="${this.esc(img)}" alt="${this.esc(p.name)}" class="w-full h-full object-cover" loading="lazy" />
+            <img src="${this.safeUrl(img)}" alt="${this.esc(p.name)}" class="w-full h-full object-cover" loading="lazy" />
             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/85 text-white">${this.esc(p.category)}</span>
-            ${isAdmin && !String(p.id).startsWith('seed-') ? `<button type="button" data-admin-del="${p.id}" class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white hover:bg-rose-700">Delete</button>` : ''}
+            ${isAdmin && !String(p.id).startsWith('seed-') ? `<button type="button" data-admin-del="${this.esc(p.id)}" class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-600 text-white hover:bg-rose-700">Delete</button>` : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-sky-600">★ ${p.rating || 4.8} (${p.reviews || 1})</span>
-                <span class="text-xs text-slate-400 line-through">$${orig}</span>
+                <span class="text-xs text-slate-500 line-through tabular-nums">$${orig}</span>
               </div>
               <h3 class="font-black text-slate-900 text-base leading-snug">${this.esc(p.name)}</h3>
               <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${this.esc(p.description)}</p>
@@ -249,18 +264,18 @@ window.InclusionKit = window.InclusionKit || {};
             <div class="flex flex-wrap items-center gap-1.5" aria-label="Available finishes">
               ${swatches.map(s => `
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-slate-200 bg-slate-50 text-[10px] font-semibold text-slate-700">
-                  <span class="swatch-dot w-2.5 h-2.5 rounded-full border border-slate-300 inline-block" style="background:${s.hex}"></span>
-                  <span>${s.symbol}</span>
-                  <span>${this.esc(s.name.split(' ')[0])}</span>
+                  <span class="swatch-dot w-2.5 h-2.5 rounded-full border border-slate-300 inline-block" style="background:${this.safeHex(s.hex)}"></span>
+                  <span>${this.esc(s.symbol)}</span>
+                  <span>${this.esc(String(s.name || '').split(' ')[0])}</span>
                 </span>
               `).join('')}
             </div>
 
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-xl font-black text-slate-900">$${p.price}</span>
+              <span class="text-xl font-black text-slate-900 tabular-nums">$${p.price}</span>
               <div class="flex items-center gap-2">
-                <button type="button" data-quick-view="${p.id}" class="px-3 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl transition-colors">View</button>
-                <button type="button" data-quick-add="${p.id}" class="px-3.5 py-2 text-xs font-bold rounded-xl transition-colors shadow-sm ${isGuest ? 'bg-slate-200 text-slate-600 hover:bg-slate-300' : 'bg-sky-600 hover:bg-sky-700 text-white'}">
+                <button type="button" data-quick-view="${this.esc(p.id)}" class="px-3 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl transition-colors">View</button>
+                <button type="button" data-quick-add="${this.esc(p.id)}" class="px-3.5 py-2 text-xs font-bold rounded-xl transition-colors shadow-sm ${isGuest ? 'bg-slate-200 text-slate-600 hover:bg-slate-300' : 'bg-sky-600 hover:bg-sky-700 text-white'}">
                   ${isGuest ? 'Sign in to Buy' : 'Add to Cart'}
                 </button>
               </div>
@@ -286,11 +301,16 @@ window.InclusionKit = window.InclusionKit || {};
 
       grid.querySelectorAll('[data-admin-del]').forEach(btn => {
         btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-admin-del');
+          const prod = this.products.find(p => String(p.id) === String(id));
+          if (!window.confirm(`Delete "${prod?.name || 'this product'}" from the database? This cannot be undone.`)) return;
+          btn.disabled = true;
           try {
-            await DB.deleteProduct(btn.getAttribute('data-admin-del'));
+            await DB.deleteProduct(id);
             await this.loadProducts();
             window.InclusionKit?.Workspace?.showToast('Product removed from database');
           } catch (err) {
+            btn.disabled = false;
             window.InclusionKit?.Workspace?.showToast(err.message, true);
           }
         });
@@ -311,18 +331,23 @@ window.InclusionKit = window.InclusionKit || {};
           ${dbItems.map(p => `
             <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
               <span class="font-semibold text-slate-800 truncate">${this.esc(p.name)} ($${p.price})</span>
-              <button type="button" data-admin-list-del="${p.id}" class="px-2 py-1 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold rounded shrink-0">Delete</button>
+              <button type="button" data-admin-list-del="${this.esc(p.id)}" class="px-2 py-1 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold rounded shrink-0">Delete</button>
             </div>
           `).join('')}
         </div>
       `;
       box.querySelectorAll('[data-admin-list-del]').forEach(btn => {
         btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-admin-list-del');
+          const prod = this.products.find(p => String(p.id) === String(id));
+          if (!window.confirm(`Delete "${prod?.name || 'this product'}" from the database? This cannot be undone.`)) return;
+          btn.disabled = true;
           try {
-            await DB.deleteProduct(btn.getAttribute('data-admin-list-del'));
+            await DB.deleteProduct(id);
             await this.loadProducts();
             window.InclusionKit?.Workspace?.showToast('Product deleted from database');
           } catch (err) {
+            btn.disabled = false;
             window.InclusionKit?.Workspace?.showToast(err.message, true);
           }
         });
@@ -338,6 +363,12 @@ window.InclusionKit = window.InclusionKit || {};
         if (this.userRole !== 'admin') {
           window.InclusionKit?.Workspace?.showToast('Admin access required.', true);
           return;
+        }
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const origLabel = submitBtn?.textContent;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Saving...';
         }
         try {
           const fileInput = document.getElementById('adm-prod-img');
@@ -355,12 +386,23 @@ window.InclusionKit = window.InclusionKit || {};
           window.InclusionKit?.Workspace?.showToast('Product added to database!');
         } catch (err) {
           window.InclusionKit?.Workspace?.showToast(err.message, true);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
         }
       });
     }
 
     readAndCompressImage(file) {
       return new Promise((resolve, reject) => {
+        if (!file.type || !file.type.startsWith('image/')) {
+          return reject(new Error('Please select a valid image file (PNG, JPG, or WebP).'));
+        }
+        if (file.size > 8 * 1024 * 1024) {
+          return reject(new Error('Image file must be 8 MB or smaller.'));
+        }
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('Failed to read image file.'));
         reader.onload = () => {
@@ -444,7 +486,7 @@ window.InclusionKit = window.InclusionKit || {};
       this.modalQty = 1;
 
       const img = product.image_url || product.image;
-      document.getElementById('pm-image').src = img;
+      document.getElementById('pm-image').src = this.safeUrl(img);
       document.getElementById('pm-image').alt = product.name;
       document.getElementById('pm-category').textContent = product.category;
       document.getElementById('pm-title').textContent = product.name;
@@ -459,10 +501,10 @@ window.InclusionKit = window.InclusionKit || {};
 
       const swatchesContainer = document.getElementById('pm-swatches');
       swatchesContainer.innerHTML = swatches.map((s, idx) => `
-        <button type="button" data-pm-swatch="${s.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}"
+        <button type="button" data-pm-swatch="${this.esc(s.id)}" aria-pressed="${idx === 0 ? 'true' : 'false'}"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all ${idx === 0 ? 'border-sky-600 bg-sky-50 text-sky-900 ring-2 ring-sky-500/30' : 'border-slate-200 bg-white text-slate-700'}">
-          <span class="swatch-dot w-3.5 h-3.5 rounded-full border border-slate-300" style="background:${s.hex}"></span>
-          <span>${s.symbol}</span>
+          <span class="swatch-dot w-3.5 h-3.5 rounded-full border border-slate-300" style="background:${this.safeHex(s.hex)}"></span>
+          <span>${this.esc(s.symbol)}</span>
           <span>${this.esc(s.name)}</span>
         </button>
       `).join('');
@@ -557,12 +599,21 @@ window.InclusionKit = window.InclusionKit || {};
     renderCartDrawer() {
       const list = document.getElementById('cart-items-list');
       const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('btn-proceed-checkout');
       if (!list || !subtotalEl) return;
 
       if (!this.cart.length) {
-        list.innerHTML = `<p class="text-xs text-slate-500 italic py-6 text-center">Your cart is empty.</p>`;
+        list.innerHTML = `<p class="text-xs text-slate-600 italic py-6 text-center">Your cart is empty. Browse products to add items.</p>`;
         subtotalEl.textContent = '$0.00';
+        if (checkoutBtn) {
+          checkoutBtn.disabled = true;
+          checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
         return;
+      }
+      if (checkoutBtn) {
+        checkoutBtn.disabled = false;
+        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
       }
 
       const subtotal = this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -570,14 +621,14 @@ window.InclusionKit = window.InclusionKit || {};
 
       list.innerHTML = this.cart.map((item, idx) => `
         <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-3">
-          <img src="${this.esc(item.image)}" alt="${this.esc(item.name)}" class="w-14 h-14 rounded-lg object-cover shrink-0" />
+          <img src="${this.safeUrl(item.image)}" alt="${this.esc(item.name)}" class="w-14 h-14 rounded-lg object-cover shrink-0" />
           <div class="flex-1 min-w-0">
             <h4 class="text-xs font-bold text-slate-900 truncate">${this.esc(item.name)}</h4>
             <p class="text-[11px] text-slate-500">${this.esc(item.swatchName)} &bull; $${item.price}</p>
             <div class="flex items-center gap-2 mt-1.5">
-              <button type="button" data-cart-dec="${idx}" class="w-6 h-6 rounded bg-white border border-slate-300 text-xs font-bold">-</button>
-              <span class="text-xs font-bold">${item.qty}</span>
-              <button type="button" data-cart-inc="${idx}" class="w-6 h-6 rounded bg-white border border-slate-300 text-xs font-bold">+</button>
+              <button type="button" data-cart-dec="${idx}" aria-label="Decrease quantity of ${this.esc(item.name)}" class="w-9 h-9 rounded-lg bg-white border border-slate-300 text-sm font-bold">-</button>
+              <span class="text-xs font-bold tabular-nums w-5 text-center">${item.qty}</span>
+              <button type="button" data-cart-inc="${idx}" aria-label="Increase quantity of ${this.esc(item.name)}" class="w-9 h-9 rounded-lg bg-white border border-slate-300 text-sm font-bold">+</button>
               <button type="button" data-cart-del="${idx}" class="ml-auto text-[11px] font-bold text-slate-700 hover:underline">Remove</button>
             </div>
           </div>
@@ -612,6 +663,10 @@ window.InclusionKit = window.InclusionKit || {};
     // ── Accessible Checkout & Orders ───────────────────────────────────────
     openCheckoutModal() {
       if (!this.requireSignedInUser()) return;
+      if (!this.cart.length) {
+        window.InclusionKit?.Workspace?.showToast('Add at least one item to your cart before checking out.', true);
+        return;
+      }
       const modal = document.getElementById('checkout-modal');
       const total = this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       document.getElementById('checkout-total-label').textContent = `$${total.toFixed(2)}`;
@@ -667,22 +722,37 @@ window.InclusionKit = window.InclusionKit || {};
           return;
         }
 
-        const totalAmount = this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        await DB.placeOrder({
-          customerName: name,
-          customerEmail: email,
-          shippingAddress: address,
-          items: [...this.cart],
-          totalAmount
-        });
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const origLabel = submitBtn?.textContent;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Placing Order...';
+        }
+        try {
+          const totalAmount = this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+          await DB.placeOrder({
+            customerName: name,
+            customerEmail: email,
+            shippingAddress: address,
+            items: [...this.cart],
+            totalAmount
+          });
 
-        this.cart = [];
-        this.saveCart();
-        form.reset();
-        modal.classList.add('hidden');
-        await DB.logAnalyticsEvent('store_order_placed', 'checkout_complete', 0, { total: totalAmount });
-        await this.renderOrders();
-        window.InclusionKit?.Workspace?.showToast('Order confirmed & saved to database!');
+          this.cart = [];
+          this.saveCart();
+          form.reset();
+          modal.classList.add('hidden');
+          await DB.logAnalyticsEvent('store_order_placed', 'checkout_complete', 0, { total: totalAmount });
+          await this.renderOrders();
+          window.InclusionKit?.Workspace?.showToast('Order confirmed & saved to database!');
+        } catch (err) {
+          window.InclusionKit?.Workspace?.showToast(err?.message || 'Unable to place order right now.', true);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        }
       });
     }
 
@@ -713,11 +783,25 @@ window.InclusionKit = window.InclusionKit || {};
     }
 
     esc(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    safeHex(hex) {
+      const val = String(hex || '').trim();
+      return /^#[0-9a-fA-F]{3,8}$/.test(val) ? val : '#0f172a';
+    }
+
+    safeUrl(url) {
+      const val = String(url || '').trim();
+      if (/^https?:\/\//i.test(val) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(val)) {
+        return this.esc(val);
+      }
+      return '';
     }
   }
 

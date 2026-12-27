@@ -86,7 +86,6 @@ html[data-high-contrast="true"] {
   --text-secondary: #ffffff;
   --border-color: #facc15;
   --accent-color: #facc15;
-  --focus-ring-color: #ffffff;
 }
 
 html[data-contrast="high"] body,
@@ -201,6 +200,15 @@ html[data-high-contrast="true"] textarea {
   border: 2px solid #facc15 !important;
 }
 
+html[data-contrast="high"] button:disabled,
+html[data-contrast="high"] [role="button"][aria-disabled="true"],
+html[data-high-contrast="true"] button:disabled,
+html[data-high-contrast="true"] [role="button"][aria-disabled="true"] {
+  opacity: 0.5 !important;
+  border-style: dashed !important;
+  cursor: not-allowed !important;
+}
+
 /* Disable all blurs and translucency in high contrast */
 html[data-contrast="high"] [class*="backdrop-blur"],
 html[data-contrast="high"] [class*="bg-opacity"],
@@ -225,12 +233,13 @@ html[data-contrast="inverted"] .no-invert {
 }
 
 /* --------------------------------------------------------------------------
-   6. Colorblind Filter Hooks (WCAG 1.4.1 — Applied via SVG matrices)
+   6. Colorblind Filter Hooks (WCAG 1.4.1 — Applied on body so html inverted
+      contrast filter can coexist without being overwritten)
    -------------------------------------------------------------------------- */
-html.filter-protanopia   { filter: url('#filter-protanopia')   !important; }
-html.filter-deuteranopia { filter: url('#filter-deuteranopia') !important; }
-html.filter-tritanopia   { filter: url('#filter-tritanopia')   !important; }
-html.filter-grayscale    { filter: url('#filter-achromatopsia')!important; }
+html.filter-protanopia   body { filter: url('#filter-protanopia')   !important; }
+html.filter-deuteranopia body { filter: url('#filter-deuteranopia') !important; }
+html.filter-tritanopia   body { filter: url('#filter-tritanopia')   !important; }
+html.filter-grayscale    body { filter: url('#filter-achromatopsia')!important; }
 
 /* --------------------------------------------------------------------------
    7. Topic 8: Visual Haptic & Tactile Emulation
@@ -392,18 +401,7 @@ html.reduced-motion *::after {
 }
 
 /* --------------------------------------------------------------------------
-   14. WCAG Inspector Highlight
-   -------------------------------------------------------------------------- */
-html.inspector-active .wcag-inspect-target {
-  cursor: help !important;
-}
-html.inspector-active .wcag-inspect-target:hover {
-  outline: 2px dashed #0284c7 !important;
-  outline-offset: 3px !important;
-}
-
-/* --------------------------------------------------------------------------
-   15. Dock Scrollbar Styling
+   14. Dock Scrollbar Styling
    -------------------------------------------------------------------------- */
 .dock-scroll::-webkit-scrollbar { width: 6px; }
 .dock-scroll::-webkit-scrollbar-track { background: transparent; }

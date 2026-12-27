@@ -75,9 +75,7 @@ window.InclusionKit = window.InclusionKit || {};
       document.addEventListener('DOMContentLoaded', async () => {
         this.bindNavigation();
         this.bindPresets();
-        this.bindReadingStudio();
         this.bindVoiceMacros();
-        this.bindDomainPresets();
         this.bindReports();
         this.bindAuthModal();
 
@@ -154,9 +152,7 @@ window.InclusionKit = window.InclusionKit || {};
       try {
         await Promise.allSettled([
           this.renderVoiceCommands(),
-          this.renderReadingDocs(),
           this.renderAnalytics(),
-          this.renderDomainPresets(),
           this.renderReports()
         ]);
       } catch (err) {
@@ -403,11 +399,15 @@ window.InclusionKit = window.InclusionKit || {};
         const phrase = document.getElementById('macro-phrase-input').value.trim();
         const actionKey = document.getElementById('macro-action-select').value;
         if (!phrase) return;
-        await DB.addVoiceCommand(phrase, actionKey);
-        document.getElementById('macro-phrase-input').value = '';
-        await DB.logAnalyticsEvent('voice_macro', 'created');
-        await this.renderVoiceCommands();
-        this.showToast(`Voice macro "${phrase}" saved`);
+        try {
+          await DB.addVoiceCommand(phrase, actionKey);
+          document.getElementById('macro-phrase-input').value = '';
+          await DB.logAnalyticsEvent('voice_macro', 'created');
+          await this.renderVoiceCommands();
+          this.showToast(`Voice macro "${phrase}" saved`);
+        } catch (err) {
+          this.showToast(err?.message || 'Could not save voice macro.', true);
+        }
       });
     }
 
@@ -478,7 +478,7 @@ window.InclusionKit = window.InclusionKit || {};
         recentEl.innerHTML = events.slice(0, 8).map(ev => `
           <div class="text-xs py-1.5 border-b border-slate-100 flex justify-between">
             <span class="font-medium text-slate-800">${this.escapeHtml(ev.feature_key)}</span>
-            <span class="text-slate-400">${new Date(ev.created_at).toLocaleTimeString()}</span>
+            <span class="text-slate-600 tabular-nums">${new Date(ev.created_at).toLocaleTimeString()}</span>
           </div>
         `).join('') || `<p class="text-xs text-slate-500 italic">No recent activity.</p>`;
       }
@@ -492,11 +492,15 @@ window.InclusionKit = window.InclusionKit || {};
         const domain = document.getElementById('domain-name-input').value.trim();
         const presetName = document.getElementById('domain-label-input').value.trim();
         if (!domain) return;
-        await DB.saveDomainPreset({ domain, presetName, settings: { ...State.state } });
-        document.getElementById('domain-name-input').value = '';
-        document.getElementById('domain-label-input').value = '';
-        await this.renderDomainPresets();
-        this.showToast(`Saved preset for ${domain}`);
+        try {
+          await DB.saveDomainPreset({ domain, presetName, settings: { ...State.state } });
+          document.getElementById('domain-name-input').value = '';
+          document.getElementById('domain-label-input').value = '';
+          await this.renderDomainPresets();
+          this.showToast(`Saved preset for ${domain}`);
+        } catch (err) {
+          this.showToast(err?.message || 'Could not save domain preset.', true);
+        }
       });
     }
 
@@ -550,11 +554,15 @@ window.InclusionKit = window.InclusionKit || {};
         const severity = document.getElementById('report-severity-select').value;
         const description = document.getElementById('report-desc-input').value.trim();
         if (!description) return;
-        await DB.submitReport({ pageSection, severity, description });
-        document.getElementById('report-desc-input').value = '';
-        await DB.logAnalyticsEvent('issue_report', 'submitted');
-        await this.renderReports();
-        this.showToast('Accessibility issue report submitted');
+        try {
+          await DB.submitReport({ pageSection, severity, description });
+          document.getElementById('report-desc-input').value = '';
+          await DB.logAnalyticsEvent('issue_report', 'submitted');
+          await this.renderReports();
+          this.showToast('Accessibility issue report submitted');
+        } catch (err) {
+          this.showToast(err?.message || 'Could not submit report.', true);
+        }
       });
     }
 
@@ -571,8 +579,8 @@ window.InclusionKit = window.InclusionKit || {};
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span class="text-xs font-bold text-slate-900">${this.escapeHtml(r.page_section)}</span>
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${r.severity === 'high' ? 'bg-slate-100 text-slate-800' : 'bg-sky-100 text-slate-800'}">${this.escapeHtml(r.severity)}</span>
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${r.status === 'resolved' ? 'bg-sky-100 text-sky-800' : 'bg-sky-100 text-sky-800'}">${this.escapeHtml(r.status)}</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${r.severity === 'high' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-800'}">${this.escapeHtml(r.severity)}</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${r.status === 'resolved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${this.escapeHtml(r.status)}</span>
             </div>
             <p class="text-xs text-slate-700">${this.escapeHtml(r.description)}</p>
           </div>
@@ -585,8 +593,12 @@ window.InclusionKit = window.InclusionKit || {};
 
       container.querySelectorAll('[data-toggle-report]').forEach(btn => {
         btn.addEventListener('click', async () => {
-          await DB.updateReportStatus(btn.getAttribute('data-toggle-report'), btn.getAttribute('data-next-status'));
-          await this.renderReports();
+          try {
+            await DB.updateReportStatus(btn.getAttribute('data-toggle-report'), btn.getAttribute('data-next-status'));
+            await this.renderReports();
+          } catch (err) {
+            this.showToast(err?.message || 'Could not update report status.', true);
+          }
         });
       });
     }
@@ -712,9 +724,11 @@ window.InclusionKit = window.InclusionKit || {};
     showToast(message, isError = false) {
       const toast = document.getElementById('ik-toast');
       if (!toast) return;
+      toast.setAttribute('role', isError ? 'alert' : 'status');
+      toast.setAttribute('aria-live', isError ? 'assertive' : 'polite');
       toast.textContent = message;
       toast.className = `fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg transition-all ${
-        isError ? 'bg-sky-600 text-white' : 'bg-slate-900 text-white'
+        isError ? 'bg-rose-700 text-white' : 'bg-slate-900 text-white'
       }`;
       toast.classList.remove('hidden');
       clearTimeout(this._toastTimer);
@@ -722,11 +736,12 @@ window.InclusionKit = window.InclusionKit || {};
     }
 
     escapeHtml(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
   }
 

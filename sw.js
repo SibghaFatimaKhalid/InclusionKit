@@ -4,7 +4,7 @@
  * aur internet na hone par bhi basic files chal sakein.
  */
 
-const CACHE_NAME = 'accessimart-v16';
+const CACHE_NAME = 'accessimart-v20';
 
 // Yeh saari local files install ke waqt cache hoti hain
 const PRE_CACHE_ASSETS = [

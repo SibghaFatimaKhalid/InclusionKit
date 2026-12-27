@@ -947,21 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
       },
     },
 
-    // ── 13. WCAG Inspector & Viva Guide ────────────────────────────────────
-    {
-      patterns: ['open inspector', 'wcag inspector', 'inspect', 'audit'],
-      action() {
-        State?.set('inspectorActive', true);
-        speak('WCAG 2.1 inspector mode opened. Click any element to audit.');
-      },
-    },
-    {
-      patterns: ['close inspector', 'exit inspector', 'stop inspecting'],
-      action() {
-        State?.set('inspectorActive', false);
-        speak('WCAG inspector closed');
-      },
-    },
+    // ── 13. Accessibility Dock & Help ───────────────────────────────────────
     {
       patterns: ['open toolbar', 'open dock', 'accessibility engine', 'open menu'],
       action() {
@@ -1221,17 +1207,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return true;
     }
 
-    // K. Inspector & Examiner Help
-    if (has('inspect', 'audit', 'wcag')) {
-      if (has('close', 'exit', 'stop')) {
-        State?.set('inspectorActive', false);
-        speak('WCAG inspector closed');
-      } else {
-        State?.set('inspectorActive', true);
-        speak('WCAG 2.1 inspector mode opened. Click any element to audit.');
-      }
-      return true;
-    }
+    // K. Help & Guide
     if (has('help', 'command', 'shortcut', 'guide', 'what can i say')) {
       document.getElementById('help-modal')?.classList.remove('hidden');
       speak('Opening accessibility help and voice command reference');

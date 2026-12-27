@@ -36,10 +36,7 @@ window.InclusionKit = window.InclusionKit || {};
     
     // Reading & TTS
     ttsRate: 1.0,               // 0.75 | 1.0 | 1.25 | 1.5 | 1.75
-    activePreset: 'custom',     // 'custom' | 'low-vision' | 'dyslexia' | 'color-blind' | 'motor'
-
-    // Accessibility Auditor
-    inspectorActive: false      // WCAG Inspector tooltips active
+    activePreset: 'custom'      // 'custom' | 'low-vision' | 'dyslexia' | 'color-blind' | 'motor'
   };
 
   class StateManager {
@@ -83,10 +80,10 @@ window.InclusionKit = window.InclusionKit || {};
      */
     initAnnouncer() {
       document.addEventListener('DOMContentLoaded', () => {
-        let politeRegion = document.getElementById('sr-announcer-polite');
+        let politeRegion = document.getElementById('sr-announcer') || document.getElementById('sr-announcer-polite');
         if (!politeRegion) {
           politeRegion = document.createElement('div');
-          politeRegion.id = 'sr-announcer-polite';
+          politeRegion.id = 'sr-announcer';
           politeRegion.className = 'sr-only';
           politeRegion.setAttribute('aria-live', 'polite');
           politeRegion.setAttribute('aria-atomic', 'true');
