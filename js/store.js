@@ -207,7 +207,7 @@ window.InclusionKit = window.InclusionKit || {};
 
       bar.innerHTML = cats.map(cat => {
         const active = cat === this.activeCategory;
-        return `<button type="button" data-store-cat="${this.esc(cat)}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${active ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${this.esc(cat)}</button>`;
+        return `<button type="button" data-store-cat="${this.esc(cat)}" aria-pressed="${active}" class="min-h-[40px] min-w-[44px] px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${active ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${this.esc(cat)}</button>`;
       }).join('');
 
       bar.querySelectorAll('[data-store-cat]').forEach(btn => {
@@ -258,7 +258,7 @@ window.InclusionKit = window.InclusionKit || {};
                 <span class="text-xs text-slate-500 line-through tabular-nums">$${orig}</span>
               </div>
               <h3 class="font-black text-slate-900 text-base leading-snug">${this.esc(p.name)}</h3>
-              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${this.esc(p.description)}</p>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed" title="${this.esc(p.description)}">${this.esc(p.description)}</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5" aria-label="Available finishes">
@@ -274,8 +274,8 @@ window.InclusionKit = window.InclusionKit || {};
             <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-xl font-black text-slate-900 tabular-nums">$${p.price}</span>
               <div class="flex items-center gap-2">
-                <button type="button" data-quick-view="${this.esc(p.id)}" class="px-3 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl transition-colors">View</button>
-                <button type="button" data-quick-add="${this.esc(p.id)}" class="px-3.5 py-2 text-xs font-bold rounded-xl transition-colors shadow-sm ${isGuest ? 'bg-slate-200 text-slate-600 hover:bg-slate-300' : 'bg-sky-600 hover:bg-sky-700 text-white'}">
+                <button type="button" data-quick-view="${this.esc(p.id)}" class="min-h-[40px] px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl transition-colors">View</button>
+                <button type="button" data-quick-add="${this.esc(p.id)}" class="min-h-[40px] px-3.5 py-2 text-xs font-bold rounded-xl transition-colors shadow-sm ${isGuest ? 'bg-slate-200 text-slate-700 hover:bg-slate-300' : 'bg-sky-600 hover:bg-sky-700 text-white'}">
                   ${isGuest ? 'Sign in to Buy' : 'Add to Cart'}
                 </button>
               </div>
@@ -434,7 +434,14 @@ window.InclusionKit = window.InclusionKit || {};
       const ttsBtn = document.getElementById('pm-listen-tts');
 
       if (closeBtn && modal) {
-        closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+        closeBtn.addEventListener('click', () => {
+          window.speechSynthesis?.cancel();
+          if (ttsBtn) {
+            ttsBtn.setAttribute('aria-pressed', 'false');
+            ttsBtn.querySelector('span').textContent = 'Listen (TTS)';
+          }
+          modal.classList.add('hidden');
+        });
       }
       if (decBtn && qtyEl) {
         decBtn.addEventListener('click', () => {
@@ -466,11 +473,25 @@ window.InclusionKit = window.InclusionKit || {};
       }
       if (ttsBtn) {
         ttsBtn.addEventListener('click', () => {
-          if (!this.selectedProduct) return;
+          if (!this.selectedProduct || !('speechSynthesis' in window)) return;
+          const labelSpan = ttsBtn.querySelector('span') || ttsBtn;
+          if (ttsBtn.getAttribute('aria-pressed') === 'true') {
+            window.speechSynthesis.cancel();
+            ttsBtn.setAttribute('aria-pressed', 'false');
+            labelSpan.textContent = 'Listen (TTS)';
+            return;
+          }
           const text = `${this.selectedProduct.name}. Price ${this.selectedProduct.price} dollars. ${this.selectedProduct.description}`;
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.rate = State?.get('ttsRate') || 1.0;
+          u.onend = () => {
+            ttsBtn.setAttribute('aria-pressed', 'false');
+            labelSpan.textContent = 'Listen (TTS)';
+          };
+          u.onerror = u.onend;
+          ttsBtn.setAttribute('aria-pressed', 'true');
+          labelSpan.textContent = 'Stop Reading';
           window.speechSynthesis.speak(u);
           DB?.logAnalyticsEvent('store_product_tts', 'tts_read');
         });
@@ -603,17 +624,27 @@ window.InclusionKit = window.InclusionKit || {};
       if (!list || !subtotalEl) return;
 
       if (!this.cart.length) {
-        list.innerHTML = `<p class="text-xs text-slate-600 italic py-6 text-center">Your cart is empty. Browse products to add items.</p>`;
+        list.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <p class="text-sm font-semibold text-slate-700">Your cart is empty</p>
+            <p class="text-xs text-slate-500">Add adaptive hardware products from the store to get started.</p>
+            <button type="button" id="btn-empty-cart-browse" class="min-h-[40px] px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl">Browse Store</button>
+          </div>`;
+        list.querySelector('#btn-empty-cart-browse')?.addEventListener('click', () => {
+          document.getElementById('cart-drawer')?.classList.add('hidden');
+        });
         subtotalEl.textContent = '$0.00';
         if (checkoutBtn) {
           checkoutBtn.disabled = true;
-          checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          checkoutBtn.classList.remove('bg-sky-600', 'hover:bg-sky-700', 'text-white');
+          checkoutBtn.classList.add('bg-slate-200', 'text-slate-600', 'cursor-not-allowed');
         }
         return;
       }
       if (checkoutBtn) {
         checkoutBtn.disabled = false;
-        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        checkoutBtn.classList.add('bg-sky-600', 'hover:bg-sky-700', 'text-white');
+        checkoutBtn.classList.remove('bg-slate-200', 'text-slate-600', 'cursor-not-allowed');
       }
 
       const subtotal = this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -683,7 +714,14 @@ window.InclusionKit = window.InclusionKit || {};
       const form = document.getElementById('accessible-checkout-form');
 
       if (closeBtn && modal) {
-        closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+        closeBtn.addEventListener('click', () => {
+          window.speechSynthesis?.cancel();
+          if (ttsBtn) {
+            ttsBtn.setAttribute('aria-pressed', 'false');
+            ttsBtn.querySelector('span').textContent = 'Listen (TTS)';
+          }
+          modal.classList.add('hidden');
+        });
       }
       if (!form) return;
 

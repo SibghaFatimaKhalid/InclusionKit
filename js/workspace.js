@@ -701,13 +701,13 @@ window.InclusionKit = window.InclusionKit || {};
       if (badge) {
         if (DB.isCloudActive() && user) {
           badge.textContent = 'Cloud Synced';
-          badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800 border border-sky-300';
+          badge.className = 'hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800 border border-sky-300';
         } else if (DB.isCloudActive()) {
           badge.textContent = 'Cloud Ready (Sign In)';
-          badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800 border border-sky-300';
+          badge.className = 'hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800 border border-sky-300';
         } else {
           badge.textContent = 'Local Mode';
-          badge.className = 'px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-slate-800 border border-slate-300';
+          badge.className = 'hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-slate-800 border border-slate-300';
         }
       }
 
