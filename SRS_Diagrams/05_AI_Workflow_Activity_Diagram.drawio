@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net" agent="Software Architect" version="24.7.17">
+  <diagram id="ai-activity" name="05_AI_Workflow_Activity_Diagram">
+    <mxGraphModel dx="1420" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="act-title" value="AccessiMart — Voice &amp; Adaptive Intent Processing Activity Diagram (js/voiceEngine.js)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="200" y="15" width="800" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Start Node -->
+        <mxCell id="start" value="" style="ellipse;fillColor=#333333;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="580" y="65" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Step 1 -->
+        <mxCell id="s1" value="User Presses 'V' or Clicks Voice Button&#xa;toggleListening() -&gt; startListening()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="125" width="290" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 1: Browser Support -->
+        <mxCell id="d1" value="SpeechRecognition&#xa;Supported?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="215" width="170" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="err1" value="Fallback: Show Unsupported&#xa;Notice &amp; Disable Mic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="810" y="232" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step 2: Capture & Preprocess -->
+        <mxCell id="s2" value="Capture Live Audio &amp; Transcript&#xa;createRecognition() -&gt; onresult" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="345" width="290" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 2: Noise Filter -->
+        <mxCell id="d2" value="isNoise(text)?&#xa;(Breaths / Filler)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="435" width="170" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ign" value="Silently Ignore &amp;&#xa;Continue Listening" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="810" y="450" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step 3: Exact & Custom DB Match -->
+        <mxCell id="s3" value="Intent Matching Pipeline: parseCommand(transcript)&#xa;1. Check Built-in COMMANDS[] Patterns&#xa;2. Check Custom DB Macros (customVoiceCommands)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="555" width="350" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Decision 3: Matched? -->
+        <mxCell id="d3" value="Exact / Macro&#xa;Match Found?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="655" width="170" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Fuzzy Fallback -->
+        <mxCell id="fuzzy" value="Run Fuzzy Intent Clustering&#xa;(Accent &amp; Typo Tolerance)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="150" y="670" width="230" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Step 4: Execute & Output -->
+        <mxCell id="s4" value="Execute Action &amp; Mutate State&#xa;executeActionKey() / State.set() / switchView()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="435" y="785" width="320" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s5" value="Generate Spoken Confirmation &amp; Log Analytics&#xa;speechSynthesis.speak() + DB.logAnalyticsEvent()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="435" y="880" width="320" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- End Node -->
+        <mxCell id="end" value="" style="ellipse;shape=doubleEllipse;fillColor=#333333;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="580" y="970" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="ae1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="start" target="s1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s1" target="d1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae3" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="d1" target="err1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae4" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="d1" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s2" target="d2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae6" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="d2" target="ign"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae7" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="d2" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s3" target="d3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae9" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="d3" target="fuzzy"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae10" value="Matched" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="fuzzy" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae11" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="d3" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="s5" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

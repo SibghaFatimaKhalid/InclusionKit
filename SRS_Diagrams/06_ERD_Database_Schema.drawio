@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" agent="Software Architect" version="24.7.17">
+  <diagram id="erd-schema" name="06_ERD_Database_Schema">
+    <mxGraphModel dx="1520" dy="980" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="erd-title" value="AccessiMart — Entity Relationship Diagram (Supabase PostgreSQL Schema)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="380" y="15" width="800" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-users" value="auth.users (Supabase Auth)&#xa;────────────────────&#xa;PK  id : UUID&#xa;    email : TEXT&#xa;    raw_user_meta_data : JSONB&#xa;    created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="430" width="260" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-prof" value="public.accessibility_profiles&#xa;────────────────────&#xa;PK,FK user_id : UUID&#xa;      display_name : TEXT&#xa;      disability_preset : TEXT&#xa;      role : TEXT ('user' | 'admin')&#xa;      settings : JSONB&#xa;      updated_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="85" width="260" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-prod" value="public.products&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    created_by : UUID&#xa;      name : TEXT&#xa;      category : TEXT&#xa;      price / original_price : NUMERIC&#xa;      image_url : TEXT&#xa;      description : TEXT&#xa;      swatches : JSONB&#xa;      created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="395" width="270" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-orders" value="public.orders&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    user_id : UUID&#xa;      customer_name : TEXT&#xa;      customer_email : TEXT&#xa;      shipping_address : TEXT&#xa;      items : JSONB&#xa;      total_amount : NUMERIC&#xa;      status : TEXT&#xa;      created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="80" y="710" width="260" height="185" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-voice" value="public.voice_commands&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    user_id : UUID&#xa;      phrase : TEXT&#xa;      action_key : TEXT&#xa;      created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="85" width="260" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-analyt" value="public.usage_analytics&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    user_id : UUID&#xa;      feature_key : TEXT&#xa;      event_type : TEXT&#xa;      duration_sec : INT&#xa;      metadata : JSONB&#xa;      created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="85" width="260" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-rep" value="public.accessibility_reports&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    user_id : UUID&#xa;      page_section : TEXT&#xa;      severity : TEXT&#xa;      description : TEXT&#xa;      status : TEXT&#xa;      created_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="415" width="260" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-read" value="public.reading_history&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    user_id : UUID&#xa;      title : TEXT&#xa;      content : TEXT&#xa;      last_position : INT&#xa;      tts_rate : NUMERIC&#xa;      updated_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="720" width="260" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-dom" value="public.domain_presets&#xa;────────────────────&#xa;PK    id : UUID&#xa;FK    user_id : UUID&#xa;      domain : TEXT&#xa;      preset_name : TEXT&#xa;      settings : JSONB&#xa;      updated_at : TIMESTAMPTZ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="730" width="260" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- Clean Orthogonal Connectors (Zero Box Crossing) -->
+        <mxCell id="r1" value="1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.2;exitY=0;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-users" target="t-prof"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="702" y="320" /><mxPoint x="480" y="320" /><mxPoint x="480" y="160" /></Array></mxGeometry></mxCell>
+        <mxCell id="r2" value="1 : N (Admin)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-users" target="t-prod"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r3" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.2;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="t-users" target="t-orders"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="702" y="650" /><mxPoint x="480" y="650" /><mxPoint x="480" y="802" /></Array></mxGeometry></mxCell>
+        <mxCell id="r4" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="t-users" target="t-voice"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r5" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.8;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-users" target="t-analyt"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="858" y="320" /><mxPoint x="1050" y="320" /><mxPoint x="1050" y="160" /></Array></mxGeometry></mxCell>
+        <mxCell id="r6" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-users" target="t-rep"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r7" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.8;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="t-users" target="t-read"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="858" y="650" /><mxPoint x="1050" y="650" /><mxPoint x="1050" y="795" /></Array></mxGeometry></mxCell>
+        <mxCell id="r8" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="t-users" target="t-dom"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

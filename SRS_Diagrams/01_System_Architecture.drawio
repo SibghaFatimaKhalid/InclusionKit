@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="Software Architect" version="24.7.17">
+  <diagram id="sys-arch" name="01_System_Architecture">
+    <mxGraphModel dx="1420" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="AccessiMart (InclusionKit) — System Architecture Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="700" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="client-box" value="Client Browser / PWA Tier (GitHub Pages Static Host — index.html, css/style.css, sw.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;verticalAlign=top;fontSize=13;fontStyle=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="75" width="1280" height="475" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui-layer" value="Presentation Layer (index.html + Tailwind CSS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="115" width="1200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-store" value="Store View&#xa;(Catalog, Cart, Checkout)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="125" y="150" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-settings" value="Settings &amp; Help Modal&#xa;(Presets, Shortcuts, Feedback)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="395" y="150" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-admin" value="Manage Store (Admin)&#xa;(Products, Voice Macros, Analytics)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="675" y="150" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui-dock" value="Accessibility Menu Dock&#xa;(Vision, Type, Haptic Controls)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="980" y="150" width="290" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ctrl-store" value="StoreController&#xa;(js/store.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="125" y="280" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-workspace" value="WorkspaceController&#xa;(js/workspace.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="405" y="280" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl-app" value="AppController &amp; StateManager&#xa;(js/app.js, js/state.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="685" y="280" width="240" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="eng-voice" value="VoiceEngine (NLP / Intent)&#xa;js/voiceEngine.js&#xa;(Web Speech API + Fuzzy Match)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="990" y="275" width="280" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dal-db" value="DatabaseService (js/db.js) &amp; Config (js/config.js)&#xa;(@supabase/supabase-js@2 + localStorage Fallback)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="125" y="420" width="500" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="eng-adapt" value="Adaptive Accessibility Engines&#xa;ColorFilterEngine (js/colorFilters.js) | TypographyEngine (js/typography.js)&#xa;VisualHapticEngine (js/visualHaptics.js) | AcousticEngine (js/acousticEngine.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="685" y="415" width="585" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cloud-box" value="Cloud Backend &amp; Browser Native APIs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;verticalAlign=top;fontSize=13;fontStyle=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="600" width="1280" height="215" as="geometry" />
+        </mxCell>
+
+        <mxCell id="supa-auth" value="Supabase Auth&#xa;(auth.users — Email/Pass JWT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="125" y="670" width="230" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="supa-db" value="Supabase PostgreSQL + RLS&#xa;(accessibility_profiles, products, orders,&#xa;voice_commands, usage_analytics,&#xa;accessibility_reports, reading_history)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="415" y="650" width="310" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="local-store" value="Browser LocalStorage &amp; SW Cache&#xa;(accessimart-v16 Network-First)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="790" y="665" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="web-apis" value="Browser Web Speech &amp; Audio APIs&#xa;(SpeechRecognition, speechSynthesis,&#xa;Web Audio API Oscillators)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="668" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Clean Non-Overlapping Connectors -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui-store" target="ctrl-store"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui-settings" target="ctrl-workspace"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="ui-admin" target="ctrl-workspace"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="800" y="245" /><mxPoint x="570" y="245" /></Array></mxGeometry></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ui-dock" target="ctrl-app"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1125" y="245" /><mxPoint x="805" y="245" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="ctrl-store" target="dal-db"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="ctrl-workspace" target="dal-db"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="ctrl-app" target="eng-adapt"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="eng-voice" target="ctrl-app"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="eng-voice" target="web-apis"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1310" y="310" /><mxPoint x="1310" y="570" /><mxPoint x="1190" y="570" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="e10" value="HTTPS / JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dal-db" target="supa-auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="REST + RLS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.6;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dal-db" target="supa-db"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="Offline Fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dal-db" target="local-store"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="575" y="570" /><mxPoint x="905" y="570" /></Array></mxGeometry></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

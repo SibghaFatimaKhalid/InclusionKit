@@ -1,0 +1,74 @@
+<mxfile host="app.diagrams.net" agent="Software Architect" version="24.7.17">
+  <diagram id="seq-diag" name="04_Sequence_Diagram">
+    <mxGraphModel dx="1420" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="sq-title" value="AccessiMart — Sequence Diagram (Voice-Assisted Store Navigation &amp; Cloud Checkout)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="280" y="15" width="840" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="ll-user" value="Customer" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontStyle=1;size=50;" vertex="1" parent="1">
+          <mxGeometry x="70" y="70" width="120" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ll-voice" value="VoiceEngine&#xa;(js/voiceEngine.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontStyle=1;size=50;" vertex="1" parent="1">
+          <mxGeometry x="270" y="70" width="150" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ll-store" value="StoreController&#xa;(js/store.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontStyle=1;size=50;" vertex="1" parent="1">
+          <mxGeometry x="500" y="70" width="150" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ll-state" value="StateManager&#xa;(js/state.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontStyle=1;size=50;" vertex="1" parent="1">
+          <mxGeometry x="730" y="70" width="140" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ll-db" value="DatabaseService&#xa;(js/db.js)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontStyle=1;size=50;" vertex="1" parent="1">
+          <mxGeometry x="950" y="70" width="150" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="ll-supa" value="Supabase DB&#xa;(PostgreSQL + RLS)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontStyle=1;size=50;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="70" width="150" height="780" as="geometry" />
+        </mxCell>
+
+        <!-- Sequence Messages -->
+        <mxCell id="m1" value="1. Press 'V' &amp; Speak &quot;High contrast&quot;" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="130" y="160" as="sourcePoint" /><mxPoint x="345" y="160" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. parseCommand(transcript) -&gt; State.set('contrastMode', 'high')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="345" y="210" as="sourcePoint" /><mxPoint x="800" y="210" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. logAnalyticsEvent('contrastMode', 'setting_change')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="800" y="260" as="sourcePoint" /><mxPoint x="1025" y="260" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. INSERT usage_analytics" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1025" y="305" as="sourcePoint" /><mxPoint x="1255" y="305" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. speak('High contrast mode enabled')" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="345" y="355" as="sourcePoint" /><mxPoint x="130" y="355" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="m6" value="6. Click 'Add to Cart' &amp; Submit Checkout Form" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="130" y="425" as="sourcePoint" /><mxPoint x="575" y="425" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. Check requireSignedInUser() + Validate Inputs (WCAG 3.3.1)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="475" as="sourcePoint" /><mxPoint x="575" y="510" as="targetPoint" /><Array as="points"><mxPoint x="640" y="475" /><mxPoint x="640" y="510" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. placeOrder({customerName, email, address, items, total})" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="560" as="sourcePoint" /><mxPoint x="1025" y="560" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. INSERT INTO orders (RLS: auth.uid() = user_id)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1025" y="610" as="sourcePoint" /><mxPoint x="1255" y="610" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. Return Confirmed Order Record" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1255" y="665" as="sourcePoint" /><mxPoint x="1025" y="665" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. Clear Cart &amp; renderOrders()" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1025" y="715" as="sourcePoint" /><mxPoint x="575" y="715" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="12. Show Toast &amp; Updated Order History" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;fontSize=11;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="765" as="sourcePoint" /><mxPoint x="130" y="765" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

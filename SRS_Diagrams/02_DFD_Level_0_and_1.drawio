@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="Software Architect" version="24.7.17">
+  <diagram id="dfd-0-1" name="02_DFD_Level_0_and_1">
+    <mxGraphModel dx="1420" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- LEVEL 0 CONTEXT DIAGRAM -->
+        <mxCell id="l0-title" value="DFD Level 0 — Context Diagram (AccessiMart System)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="380" y="15" width="640" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l0-guest" value="Guest / Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="95" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l0-sys" value="0.0&#xa;AccessiMart Adaptive&#xa;Store &amp; Accessibility System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="75" width="280" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="l0-admin" value="Store Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="95" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l0-e1" value="Browse, Voice Commands, Orders" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="l0-guest" target="l0-sys"><mxGeometry relative="1" as="geometry"><mxPoint as="offset" y="-12" /></mxGeometry></mxCell>
+        <mxCell id="l0-e2" value="Adapted UI, TTS Audio, Order Receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0;exitY=0.75;entryX=1;entryY=0.75;" edge="1" parent="1" source="l0-sys" target="l0-guest"><mxGeometry relative="1" as="geometry"><mxPoint as="offset" y="14" /></mxGeometry></mxCell>
+        <mxCell id="l0-e3" value="Products, Voice Macros, Issue Status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="l0-admin" target="l0-sys"><mxGeometry relative="1" as="geometry"><mxPoint as="offset" y="-12" /></mxGeometry></mxCell>
+        <mxCell id="l0-e4" value="Analytics &amp; Issue Reports" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=1;exitY=0.75;entryX=0;entryY=0.75;" edge="1" parent="1" source="l0-sys" target="l0-admin"><mxGeometry relative="1" as="geometry"><mxPoint as="offset" y="14" /></mxGeometry></mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div" value="" style="line;strokeWidth=2;strokeColor=#999999;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="215" width="1280" height="10" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 1 DFD -->
+        <mxCell id="l1-title" value="DFD Level 1 — Core Processes &amp; Data Stores" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="380" y="240" width="640" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- External Entities -->
+        <mxCell id="l1-user" value="Customer / Guest" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="410" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1-admin" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="680" width="140" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Processes -->
+        <mxCell id="p1" value="1.0&#xa;Auth &amp; Profile Sync&#xa;(DB.signIn / saveProfile)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="295" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="2.0&#xa;Storefront &amp; Checkout&#xa;(StoreController)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="445" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="3.0&#xa;Voice &amp; Speech Engine&#xa;(parseCommand + TTS)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="590" width="210" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="4.0&#xa;Admin Catalog &amp; Analytics&#xa;(addProduct / logAnalytics)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="740" width="210" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Data Stores -->
+        <mxCell id="d1" value="D1 | accessibility_profiles" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="310" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="D2 | products &amp; orders" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="460" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="D3 | voice_commands" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="605" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" value="D4 | usage_analytics &amp; reports" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#333333;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="755" width="250" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Flows -->
+        <mxCell id="f1" value="Credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="l1-user" target="p1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" value="Cart / Order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="l1-user" target="p2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" value="Speech Audio" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="l1-user" target="p3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" value="Product / Macro Data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="l1-admin" target="p4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f5" value="Read/Write Settings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="p1" target="d1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f6" value="Fetch / Insert Order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="p2" target="d2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7" value="Load Macros" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="p3" target="d3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f8" value="Read/Update Metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="p4" target="d4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f9" value="Insert/Delete Product" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;" edge="1" parent="1" source="p4" target="d2"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
